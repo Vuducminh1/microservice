@@ -1,6 +1,7 @@
 package com.minhvd.ProductService.service;
 
 import com.minhvd.ProductService.entity.Product;
+import com.minhvd.ProductService.exception.ProductServiceCustomException;
 import com.minhvd.ProductService.model.ProductRequest;
 import com.minhvd.ProductService.model.ProductResponse;
 import com.minhvd.ProductService.repository.ProductRepository;
@@ -33,7 +34,7 @@ public class ProductServiceImpl implements ProductService {
     @Override
     public ProductResponse getProductById(long productId) {
         log.info("Fetching product with ID: {}", productId);
-        Product product = productRepository.findById(productId).orElseThrow(() -> new RuntimeException("Product not found"));
+        Product product = productRepository.findById(productId).orElseThrow(() -> new ProductServiceCustomException("Product not found","404"));
         ProductResponse productResponse = new ProductResponse();
         copyProperties(product, productResponse);
         return productResponse;
